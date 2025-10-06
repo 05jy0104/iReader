@@ -1,0 +1,983 @@
+/* CSS变量 - 主题系统 */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2980b9;
+    --success-color: #2ecc71;
+    --warning-color: #f39c12;
+    --danger-color: #e74c3c;
+    --bg-color: #f5f5f5;
+    --text-color: #333333;
+    --card-bg: #ffffff;
+    --sidebar-width: 280px;
+    --header-height: 60px;
+    --footer-height: 50px;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+.dark-theme {
+    --primary-color: #4a9fe4;
+    --secondary-color: #2c80c5;
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --card-bg: #2d2d2d;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.sepia-theme {
+    --primary-color: #b68b5a;
+    --secondary-color: #9c7643;
+    --bg-color: #f8f0e0;
+    --text-color: #5c4b37;
+    --card-bg: #f0e6d3;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* 全局样式 - Web技术基础 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: var(--transition);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* 顶部导航栏 - React风格组件 */
+.header {
+    height: var(--header-height);
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 1.8rem;
+}
+
+.header-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text-color);
+    transition: var(--transition);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+    color: var(--primary-color);
+}
+
+/* 主要内容区域 - Angular模块化结构 */
+.main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* 侧边栏 - 书架 (React组件风格) */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    overflow-y: auto;
+    transition: var(--transition);
+    z-index: 5;
+}
+
+.sidebar.hidden {
+    transform: translateX(-100%);
+}
+
+.bookshelf-title {
+    margin-bottom: 20px;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.book-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.book-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 1px solid transparent;
+}
+/* 在现有的 .book-item 样式后添加 */
+
+.book-item.import-book {
+    background-color: rgba(52, 152, 219, 0.1);
+    border: 2px dashed var(--primary-color);
+}
+
+.book-item.import-book:hover {
+    background-color: rgba(52, 152, 219, 0.2);
+    transform: translateY(-2px);
+}
+
+.book-item.import-book .book-cover {
+    background: linear-gradient(135deg, var(--success-color), #27ae60);
+}
+
+
+.book-item:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    transform: translateY(-2px);
+}
+
+.book-item.active {
+    background-color: rgba(52, 152, 219, 0.1);
+    border-color: var(--primary-color);
+}
+
+.book-cover {
+    width: 45px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 4px;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.book-info {
+    flex: 1;
+}
+
+.book-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.book-author {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.book-progress {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.progress-bar {
+    height: 4px;
+    background-color: #e0e0e0;
+    border-radius: 2px;
+    margin-top: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+    transition: width 0.3s;
+}
+
+/* 阅读区域 - UniApp移动端优化 */
+.reader-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 20px;
+    gap: 15px;
+}
+
+.reader-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.chapter-info {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reader-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.reader-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    line-height: 1.6;
+    font-size: 16px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    -webkit-overflow-scrolling: touch; /* 移动端优化 */
+}
+
+.reader-content h1 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    font-size: 1.8rem;
+}
+
+.reader-content h2 {
+    margin: 25px 0 15px;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.reader-content p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.reader-content ul {
+    margin: 15px 0;
+    padding-left: 30px;
+}
+
+.reader-content li {
+    margin-bottom: 8px;
+}
+
+.page-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    gap: 20px;
+}
+
+.btn {
+    padding: 10px 20px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-outline {
+    background-color: transparent;
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline:hover {
+    background-color: rgba(52, 152, 219, 0.1);
+}
+
+/* 设置面板 - Angular模块化风格 */
+.settings-panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100%;
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    padding: 20px;
+    transform: translateX(100%);
+    transition: var(--transition);
+    overflow-y: auto;
+    z-index: 20;
+}
+
+.settings-panel.open {
+    transform: translateX(0);
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.settings-title {
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.settings-group {
+    margin-bottom: 25px;
+}
+
+.settings-label {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.slider-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* 替换现有的 .slider 相关样式 */
+.slider {
+    flex: 1;
+    height: 6px;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    outline: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    border: none;
+}
+
+.theme-options {
+    display: flex;
+    gap: 15px;
+}
+
+.theme-option {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.theme-option.active {
+    border-color: var(--primary-color);
+}
+
+.theme-light {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.theme-dark {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+}
+
+.theme-sepia {
+    background-color: #f8ecd5;
+    color: #5c4b37;
+}
+
+.value-display {
+    min-width: 40px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* 底部状态栏 - React状态管理风格 */
+.footer {
+    height: var(--footer-height);
+    background-color: var(--card-bg);
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.progress-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0 20px;
+}
+
+.progress-bar-full {
+    flex: 1;
+    height: 6px;
+    background-color: #e0e0e0;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* UniApp平台标识 */
+.uniap-platform {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    z-index: 100;
+    opacity: 0.8;
+}
+
+/* 响应式设计 - UniApp跨平台适配 */
+@media (max-width: 768px) {
+    .sidebar {
+        position: absolute;
+        height: 100%;
+        z-index: 5;
+    }
+
+    .reader-content {
+        margin: 0;
+        padding: 20px;
+    }
+
+    .settings-panel {
+        width: 100%;
+    }
+
+    .header-controls {
+        gap: 10px;
+    }
+
+    .logo span {
+        display: none;
+    }
+    
+    /* 移动端触摸优化 */
+    .btn, .icon-btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    .uniap-platform {
+        bottom: 5px;
+        right: 5px;
+        font-size: 0.6rem;
+    }
+}
+
+/* 动画效果 - React过渡动画 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease;
+}
+
+/* React组件加载动画 */
+.react-component {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.react-component.loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Angular指令样式 */
+[ng-click], [ng-model], [ng-bind] {
+    cursor: pointer;
+}
+
+/* 滚动条样式 - Web技术优化 */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-color);
+}
+
+/* 消息提示样式 */
+.message {
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* 侧边栏头部 */
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-close {
+    display: none;
+}
+
+/* 移动端侧边栏样式 */
+@media (max-width: 768px) {
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 280px;
+        z-index: 100;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+    }
+    
+    .sidebar:not(.hidden) {
+        transform: translateX(0);
+    }
+    
+    .sidebar-close {
+        display: flex;
+    }
+    
+    /* 侧边栏打开时的遮罩 */
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 99;
+        display: none;
+    }
+    
+    .sidebar-overlay.active {
+        display: block;
+    }
+}
+
+/* 在 styles.css 文件中添加以下样式 */
+
+/* 认证模态框样式 */
+.auth-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.auth-container {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    width: 90%;
+    max-width: 400px;
+    overflow: hidden;
+}
+
+.auth-tabs {
+    display: flex;
+    background: var(--bg-color);
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: var(--transition);
+    color: var(--text-color);
+}
+
+.auth-tab.active {
+    background: var(--card-bg);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.auth-form {
+    padding: 30px;
+    display: none;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.auth-form h2 {
+    margin-bottom: 20px;
+    text-align: center;
+    color: var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    background: var(--card-bg);
+    color: var(--text-color);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background: var(--secondary-color);
+}
+
+/* 用户信息样式 */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-color);
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .auth-container {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .auth-form {
+        padding: 20px;
+    }
+}
+
+/* ===== 阅读区域自动撑满 ===== */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+.sidebar.hidden {
+  transform: translateX(-100%);
+}
+.reader-container {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+}
+
+/* 移动端始终占满 */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    z-index: 10;
+    transform: translateX(-100%);
+  }
+  .sidebar:not(.hidden) {
+    transform: translateX(0);
+  }
+}
+
+/* ===== 删除按钮 ===== */
+.book-item{ position: relative; }
+.del-btn{
+  position: absolute;
+  top: 8px; right: 8px;
+  background: var(--danger-color);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 26px; height: 26px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.book-item:hover .del-btn{ opacity: 0.8; }
+.del-btn:hover{ opacity: 1; }
+
+
+/* ===== 左侧切换列 ===== */
+.side-switch{
+  width: 60px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.switch-btn{
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+.switch-btn span{ font-size: 0.75rem; }
+.switch-btn:hover{ background: rgba(0,0,0,.05); }
+.switch-btn.active{ color: var(--primary-color); background: rgba(52,152,219,.1); }
+
+/* ===== 并列面板 ===== */
+.sidebar-panel{
+  width: var(--sidebar-width);
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  overflow-y: auto;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.sidebar-panel.hidden{ display: none; }
+
+/* ===== 书签项编辑 ===== */
+.book-item .book-title[contenteditable]{
+  outline: none;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: transparent;
+  transition: background .2s;
+}
+.book-item .book-title[contenteditable]:focus{
+  background: rgba(52,152,219,.1);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px){
+  .side-switch{ flex-direction: row; width: 100%; height: 60px; padding: 0 20px; }
+  .sidebar-panel{ position: fixed; left: 0; top: 60px; height: calc(100% - 110px); z-index: 5; transform: translateX(-100%); }
+  .sidebar-panel:not(.hidden){ transform: translateX(0); }
+}
+
+/* ===== 左侧切换列 ===== */
+.side-switch{
+  width: 60px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.switch-btn{
+  background: none;
+  border: none;
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px;
+  border-radius: 8px;
+  transition: var(--transition);
+}
+.switch-btn span{ font-size: 0.75rem; }
+.switch-btn:hover{ background: rgba(0,0,0,.05); }
+.switch-btn.active{ color: var(--primary-color); background: rgba(52,152,219,.1); }
+
+
+
+
+
+/* ===== 右键菜单 ===== */
+.context-menu{
+  position:absolute;
+  background:var(--card-bg);
+  border:1px solid rgba(0,0,0,.1);
+  border-radius:4px;
+  list-style:none;
+  padding:4px 0;
+  margin:0;
+  display:none;
+  z-index:200;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+  font-size:.9rem;
+}
+.context-menu li{
+  padding:6px 12px;
+  cursor:pointer;
+}
+.context-menu li:hover{
+  background:rgba(52,152,219,.1);
+}
+
+/* 强制图标始终可见 */
+.book-cover i {
+  color: #666 !important;
+  display: inline-block !important;
+  visibility: visible !important;
+}
