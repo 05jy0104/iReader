@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>iReader - 电子书阅读器</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="styles.css"/>
+  <!-- GBK 解码库 -->
+  <script src="https://cdn.jsdelivr.net/npm/gbk.js@0.2.0/gbk.min.js"></script>
+  <style>
+    /* ===== 右键菜单 ===== */
+    .context-menu{
+      position:absolute;
+      background:var(--card-bg);
+      border:1px solid rgba(0,0,0,.1);
+      border-radius:4px;
+      list-style:none;
+      padding:4px 0;
+      margin:0;
+      display:none;
+      z-index:200;
+      box-shadow:0 2px 8px rgba(0,0,0,.15);
+      font-size:.9rem;
+    }
+    .context-menu li{
+      padding:6px 12px;
+      cursor:pointer;
+    }
+    .context-menu li:hover{
+      background:rgba(52,152,219,.1);
+    }
+    /* 登录 / 注册模态框 */
+    .auth-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000}
+    .auth-container{background:var(--card-bg);border-radius:8px;width:90%;max-width:360px;overflow:hidden}
+    .auth-tabs{display:flex}
+    .auth-tab{flex:1;padding:12px;border:none;background:#f5f5f5;cursor:pointer}
+    .auth-tab.active{background:var(--card-bg);color:#3498db;font-weight:600}
+    .auth-form{padding:20px;display:none}
+    .auth-form.active{display:block}
+    .form-group{margin-bottom:15px}
+    .form-group label{display:block;margin-bottom:4px;font-size:.9rem}
+    .form-group input{width:100%;padding:8px;border:1px solid #ccc;border-radius:4px}
+    .btn-primary{width:100%;padding:10px;background:#3498db;color:#fff;border:none;border-radius:4px;cursor:pointer}
+    .user-info{display:none;align-items:center;gap:8px;color:var(--text-color)}
+    .user-avatar{width:32px;height:32px;background:linear-gradient(135deg,#3498db,#2980b9);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold}
+  </style>
+</head>
+<body class="light-theme">
+<input type="file" id="fileInput" accept=".txt" style="display:none"/>
+
+<!-- 登录模态框 -->
+<div id="authModal" class="auth-modal">
+  <div class="auth-container">
+    <div class="auth-tabs">
+      <button class="auth-tab active" data-tab="login">登录</button>
+      <button class="auth-tab" data-tab="register">注册</button>
+    </div>
+    <div class="auth-content">
+      <div class="auth-form login-form active">
+        <h2>用户登录</h2>
+        <form id="loginForm">
+          <div class="form-group"><label>用户名</label><input type="text" id="loginUsername" required></div>
+          <div class="form-group"><label>密码</label><input type="password" id="loginPassword" required></div>
+          <button type="submit" class="btn-primary">登录</button>
+        </form>
+      </div>
+      <div class="auth-form register-form">
+        <h2>用户注册</h2>
+        <form id="registerForm">
+          <div class="form-group"><label>用户名</label><input type="text" id="registerUsername" required></div>
+          <div class="form-group"><label>邮箱</label><input type="email" id="registerEmail" required></div>
+          <div class="form-group"><label>密码</label><input type="password" id="registerPassword" required></div>
+          <div class="form-group"><label>确认密码</label><input type="password" id="confirmPassword" required></div>
+          <button type="submit" class="btn-primary">注册</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 书签右键菜单 -->
+<ul id="bookmarkMenu" class="context-menu">
+  <li data-action="rename">重命名</li>
+  <li data-action="delete">删除</li>
+</ul>
+
+<div class="app-container">
+  <header class="header">
+    <button class="icon-btn" id="toggleSidebar"><i class="fas fa-bars"></i></button>
+    <div class="logo"><i class="fas fa-book-open"></i><span>iReader</span></div>
+    <div class="header-controls">
+      <button class="icon-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+      <button class="icon-btn" id="addBookmarkBtn" title="添加/删除书签"><i class="fas fa-bookmark"></i></button>
+      <button class="icon-btn" id="settingsBtn"><i class="fas fa-cog"></i></button>
+      <div id="userIcon" class="user-info" style="display:none">
+        <div id="userAvatar" class="user-avatar">U</div>
+        <span id="userName">访客</span>
+        <button class="icon-btn" id="logoutBtn" title="退出"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <nav class="side-switch">
+      <button class="switch-btn active" data-target="shelf"><i class="fas fa-books"></i><span>书架</span></button>
+      <button class="switch-btn" data-target="mark"><i class="fas fa-bookmark"></i><span>书签</span></button>
+    </nav>
+
+    <aside class="sidebar-panel shelf-panel" id="shelfPanel">
+      <div class="sidebar-header">
+        <h2 class="bookshelf-title"><i class="fas fa-books"></i> 我的书架</h2>
+        <button class="icon-btn sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="book-list" id="bookList"></div>
+    </aside>
+
+    <aside class="sidebar-panel mark-panel hidden" id="markPanel">
+      <div class="sidebar-header">
+        <h2 class="bookshelf-title"><i class="fas fa-bookmark"></i> 我的书签</h2>
+      </div>
+      <div class="bookmark-list" id="bookmarkList"></div>
+    </aside>
+
+    <div class="reader-container expand" id="readerContainer">
+      <div class="reader-toolbar">
+        <div class="chapter-info"><i class="fas fa-bookmark"></i><span>欢迎使用iReader</span></div>
+        <div class="reader-controls">
+          <button class="icon-btn" id="fontDecrease"><i class="fas fa-font"></i><i class="fas fa-minus"></i></button>
+          <button class="icon-btn" id="fontIncrease"><i class="fas fa-font"></i><i class="fas fa-plus"></i></button>
+          <button class="icon-btn" id="themeToggle"><i class="fas fa-palette"></i></button>
+        </div>
+      </div>
+      <div class="reader-content fade-in" id="readerContent">
+        <h1>欢迎使用 iReader</h1>
+        <p>请从左侧书架导入 TXT 格式的电子书开始阅读。</p>
+        <p>点击“导入书籍”按钮选择您的 TXT 文件。</p>
+        <h2>支持的功能</h2>
+        <ul>
+          <li>📖 导入TXT格式电子书</li>
+          <li>🎨 多种阅读主题（浅色、深色、护眼）</li>
+          <li>🔠 自定义字体大小（12px-24px）</li>
+          <li>📏 可调节行高和边距</li>
+          <li>📱 响应式设计，支持移动端</li>
+          <li>📊 阅读进度跟踪和剩余时间估算</li>
+          <li>👆 触摸手势翻页（移动端）</li>
+        </ul>
+        <h2>使用说明</h2>
+        <p>1. 点击左上角菜单按钮打开"我的书架"</p>
+        <p>2. 点击"导入书籍"按钮选择TXT文件</p>
+        <p>3. 选择书籍开始阅读，使用工具栏调整阅读体验</p>
+      </div>
+      <div class="page-controls">
+        <button class="btn btn-outline" id="prevPage"><i class="fas fa-arrow-left"></i> 上一页</button>
+        <span>第 <span id="currentPage">1</span> 页 / 共 <span id="totalPages">1</span> 页</span>
+        <button class="btn btn-outline" id="nextPage">下一页 <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-header">
+        <h3 class="settings-title"><i class="fas fa-sliders-h"></i> 阅读设置</h3>
+        <button class="icon-btn" id="closeSettings"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label"><i class="fas fa-text-height"></i> 字体大小</label>
+        <div class="slider-container">
+          <span class="value-display" id="fontSizeValue">16px</span>
+          <input type="range" min="12" max="24" value="16" class="slider" id="fontSizeSlider">
+        </div>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label"><i class="fas fa-arrows-alt-v"></i> 行高</label>
+        <div class="slider-container">
+          <span class="value-display" id="lineHeightValue">1.6</span>
+          <input type="range" min="1.2" max="2.4" step="0.1" value="1.6" class="slider" id="lineHeightSlider">
+        </div>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label"><i class="fas fa-palette"></i> 阅读主题</label>
+        <div class="theme-options">
+          <div class="theme-option theme-light active" data-theme="light" title="浅色模式"><i class="fas fa-sun"></i></div>
+          <div class="theme-option theme-dark" data-theme="dark" title="深色模式"><i class="fas fa-moon"></i></div>
+          <div class="theme-option theme-sepia" data-theme="sepia" title="护眼模式"><i class="fas fa-eye"></i></div>
+        </div>
+      </div>
+      <div class="settings-group">
+        <label class="settings-label"><i class="fas fa-columns"></i> 页面布局</label>
+        <div class="slider-container">
+          <span class="value-display" id="marginValue">30px</span>
+          <input type="range" min="10" max="60" value="30" class="slider" id="marginSlider">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>阅读进度</span>
+    <div class="progress-container">
+      <span id="progressText">0%</span>
+      <div class="progress-bar-full">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+    <span id="timeRemaining">未开始</span>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
